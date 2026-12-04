@@ -85,7 +85,7 @@ export DISCOGS_TOKEN="YOUR_TOKEN"
 ```
 Or create a token file relative to `GetGenre.py`:
 
-```
+```bash
 mkdir -p .configs/python
 nano .configs/python/discogs.token
 chmod 600 .configs/python/discogs.token
