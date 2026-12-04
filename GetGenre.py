@@ -18,9 +18,19 @@ DISCOGS_HEADERS = {
     "User-Agent": "GenreLookup/1.1"
 }
 
+
 token = os.environ.get("DISCOGS_TOKEN")
+
+if not token:
+    try:
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".configs", "python", "discogs.token"), encoding="utf-8") as file:
+            token = file.read().strip()
+    except FileNotFoundError:
+        pass
+
 if token:
     DISCOGS_HEADERS["Authorization"] = f"Discogs token={token}"
+
 
 MUSICBRAINZ_HEADERS = {
     "User-Agent": "GenreLookup/1.1 (music metadata script)"
@@ -292,10 +302,14 @@ def discogs_other_album_genre(artist, current_album):
             if not release_id:
                 continue
 
-            release = get_json(
-                f"https://api.discogs.com/releases/{release_id}",
-                DISCOGS_HEADERS
-            )
+            try:
+                release = get_json(
+                    f"https://api.discogs.com/releases/{release_id}",
+                    DISCOGS_HEADERS
+                )
+            except Exception as error:
+                print(f"[Discogs] Skipping release {release_id}: {error}", file=sys.stderr)
+                continue
 
             release_title = release.get("title", "")
 
@@ -307,14 +321,15 @@ def discogs_other_album_genre(artist, current_album):
             if normalize(release_title) == normalize(current_album):
                 continue
 
-            genre = join_genres(release.get("genres", []))
+            genre = join_genres(release.get("styles", [])) or join_genres(release.get("genres", []))
 
             if genre:
                 return genre, release_title
 
         return None
 
-    except Exception:
+    except Exception as error:
+        print(f"[Discogs] Other album lookup failed: {error}", file=sys.stderr)
         return None
 
 
