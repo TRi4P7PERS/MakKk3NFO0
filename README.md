@@ -75,17 +75,25 @@ Place these files inside `~/.configs` , and edit them to your needs (besides `Te
 
 Genres are retrieved from Discogs, MusicBrainz and (optional) from Gemini as a last resort.
 
-To properly configure Discogs add your API key to `~/.bashrc` like so:
+To configure Discogs, get your Personal Access Token
+[here](https://www.discogs.com/settings/developers).
+
+Add it to `~/.bashrc`:
+
+```bash
+export DISCOGS_TOKEN="YOUR_TOKEN"
+```
+Or create a token file relative to `GetGenre.py`:
 
 ```
-export DISCOGS_TOKEN="YOUR_API_KEY"
+mkdir -p .configs/python
+nano .configs/python/discogs.token
+chmod 600 .configs/python/discogs.token
 ```
-or to this location relative to your script:
+inside it paste only the token, that you got from Discogs, nothing else.
 
-```
-pathscript/.configs/python/discogs.token
-```
-inside it paste only the token, that you can get from Discogs [here](https://www.discogs.com/settings/developers).
+The token file is useful when running the script through SSH or automation,
+as it doesn't depend on shell environment variables.
 
 To configure Gemini, add your API key to `~/.bashrc`:
 
