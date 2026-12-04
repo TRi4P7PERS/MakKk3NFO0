@@ -83,6 +83,8 @@ Add it to `~/.bashrc`:
 ```bash
 export DISCOGS_TOKEN="YOUR_TOKEN"
 ```
+(Then reload your shell configuration: `source ~/.bashrc`)
+
 Or create a token file relative to `GetGenre.py`:
 
 ```bash
