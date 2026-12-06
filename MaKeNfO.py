@@ -8,6 +8,7 @@ import re
 from datetime import datetime
 
 from bs4 import BeautifulSoup
+from collections import Counter
 
 
 from GetGenre import get_genre
@@ -210,6 +211,9 @@ def gE7(nF0, h3r3, NFo):
 	IsAudio = False
 
 	SeenVideos = set()
+
+	SinglesArtists = Counter()
+	SeenSingles = set()
 	
 	for x in NFo:
 		for y in x:
@@ -250,6 +254,15 @@ def gE7(nF0, h3r3, NFo):
 					if separator and number.isdigit():
 						TrackArtist = artist
 
+					if IsSingles and TrackArtist and path not in SeenSingles:
+						MainArtist = re.split(
+							r"\s+(?:feat\.?|ft\.?|featuring)\s+",
+							TrackArtist, maxsplit=1, flags=re.IGNORECASE
+						)[0].strip()
+	
+						SinglesArtists[MainArtist] += 1
+						SeenSingles.add(path)
+
 			for z in y:
 				NF0 = foREPlac3(y, NF0)
 
@@ -270,6 +283,9 @@ def gE7(nF0, h3r3, NFo):
 
 		if not (separator and number.isdigit()):
 			artist = original_artist
+
+		if SinglesArtists:
+			artist = SinglesArtists.most_common(1)[0][0]
 
 		NF0 = NF0.replace("Artist...............: " + original_artist, "Artist...............: " + artist, 1)
 		NF0 = NF0.replace("Album................: " + original_album, "Album................: Singles", 1)
