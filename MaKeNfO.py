@@ -216,6 +216,10 @@ def gE7(nF0, h3r3, NFo):
 	SeenSingles = set()
 	
 	for x in NFo:
+		# Ignore embedded artwork metadata.
+		if x and x[0] and x[0][0].startswith("Image"):
+			continue
+
 		for y in x:
 			
 			if len(y) > 1 and y[0] == "Complete name :":
@@ -302,6 +306,9 @@ def gE7(nF0, h3r3, NFo):
 		print(f"[Genre] Lookup failed: {error}", file=sys.stderr)
 		gen = "/"
 
+	NF0 = NF0.replace("V3Rs", "/")
+	NF0 = re.sub(r"C0d\. \(([^)]+)\)", r"\1", NF0)
+	NF0 = NF0.replace(".ɔ3", "")
 	NF0 = NF0.replace("x.X.x", L457).replace("Y.y.Y 😊", M3).replace("HeaD", padMe(h3r3.split("/")[len(h3r3.split("/")) - 1].split(" [")[0])).replace("TR_lis7", f1xMƎ(TrL1s7)).replace("DSotM", IgetThe()).replace("BiG", IgetTH4tSize()).replace("Geᴎ", gen)
 
 	return NF0
@@ -388,6 +395,7 @@ def foREPlac3(b, nfO):
 		case "Format/Info :": nfO = nfO.replace("C0d.", b[1])
 		case "Format :": nfO = nfO.replace(".3Ɔ", " (" + b[1] + ")")
 		case "Writing application :": nfO = nfO.replace("V3Rs", b[1])
+		case "Writing library :": nfO = nfO.replace("V3Rs", b[1])
 		case "Compression mode :": nfO = nfO.replace("Qu4L", b[1])
 		case "Channel(s) :": nfO = nfO.replace("Ch.", b[1])
 		case "Sampling rate :": nfO = nfO.replace(".an", " | " + b[1])
